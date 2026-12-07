@@ -17,7 +17,9 @@ public class App_Activities
 
        2. How to Get Clipboard
        Ans:- 
-             Get the content of the system clipboard:- driver.getClipboard(ClipboardContentType.PLAINTEXT); // get plaintext
+             Get the content of the system clipboard:-
+             driver.getClipboard(ClipboardContentType.PLAINTEXT);
+             // get plaintext
                                                        driver.getClipboardText();
              Set the content of the system clipboard:- driver.setClipboard("label", ClipboardContentType.PLAINTEXT, base64Content);
                                                        driver.setClipboardText("happy testing");

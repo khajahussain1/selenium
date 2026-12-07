@@ -222,13 +222,10 @@ public class ArraysExamples {
 	{
 		String a[]={"hello", "world", "capgemini", "hello", "world"};
 		Set<String> hs=new TreeSet<>(Arrays.asList(a));
-
 		for(String s: hs)
 		{
 			System.out.print(s+" ");
-
 		}
-
 	}
 
 	//Method-1
@@ -395,8 +392,8 @@ public class ArraysExamples {
 		Map<String, String> m = new HashMap<String, String>();
 		m.put("1", "khaja");
 		m.put("2", "vali");
-		Set<Entry<String, String>> s = m.entrySet();
-		List<Entry<String, String>> al = new ArrayList<Entry<String, String>>(s);
+		Set<Map.Entry<String, String>> s = m.entrySet();
+		List<Map.Entry<String, String>> al = new ArrayList<Entry<String, String>>(s);
 		System.out.println(al);
 	}
 
@@ -406,9 +403,7 @@ public class ArraysExamples {
 		Map<String, String> hm = new HashMap<>();
 		hm.put("1", "khaja");
 		hm.put("2", "vali");
-
 		List<Map.Entry<String, String>> al=new ArrayList<>(hm.entrySet());
-
 		System.out.print(al);
 	}
 	

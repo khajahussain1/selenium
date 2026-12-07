@@ -50,8 +50,124 @@ public class ArrayList_Maintains {
 		System.out.println(s);
 	}
 
+	// @Test
+	public void remove_Duplicate_sub_Strings_in_String() {
+		public static String logDumpGetUnique () {
+
+			// do not modify this variable or data
+			String logDump =
+					"name=John Trust, username=john3, email=john3@gmail.com, id=4344;"
+							+ "name=Sarah Connor, username=sconnor, email=sconnor@gmail.com, id=1234;"
+							+ "name=John Doe, username=john3, email=johndoe@gmail.com, id=5678";
+
+			Set<String> seenUsernames = new HashSet<>();
+			List<String> uniqueItems = new ArrayList<>();
+
+			String rawItems[] = logDump.split(";");
+			for (String rawItem : rawItems) {
+				String trimmedItem = rawItem.trim();
+				if (trimmedItem.isEmpty()) {
+					continue;
+				}
+
+				String[] fields = trimmedItem.split(",");
+				String username = null;
+				List<String> filteredFields = new ArrayList<>();
+
+				for (String field : fields) {
+
+					String trimmedField = field.trim();
+					String[] parts = trimmedField.split("=", 2);
+
+					if (parts.length == 2) {
+						String key = parts[0].trim();
+						String value = parts[1].trim();
+
+						if ("username".equals(key)) {
+							username = value;
+						}
+
+						// Remove the id=<NUM> property and value
+						if ("id".equals(key)) {
+							continue;
+						}
+					}
+
+					filteredFields.add(trimmedField);
+				}
+
+				// Keep only the first occurrence of each username
+				if (username != null) {
+					if (seenUsernames.contains(username)) {
+						continue;
+					}
+					seenUsernames.add(username);
+				}
+
+				uniqueItems.add(String.join(", ", filteredFields));
+			}
+
+			return String.join(";", uniqueItems);
+		}
+
+		public static void main (String[]args){
+			System.out.println(logDumpGetUnique());
+		}
+
+	}
+	//input int[] {4, 5, 1, 4, 5, 4, 1} and get output:- 1,4 and arry empty o/p:- YES
+	//int[] {6, 2, 2, 6, 5, 14, 14, 1} and get o/p;- 5,14,14,1
+
 	//@Test
-	public void print_duplecate_strings_in_ArrayList() {
+	public void print_output_based_on_above_input()
+	{
+		public static String ArrayCouples(int[] arr) {
+		int n = arr.length;
+		boolean[] matched = new boolean[n / 2];
+
+		for (int i = 0; i < n / 2; i++) {
+			int first = arr[2 * i];
+			int second = arr[2 * i + 1];
+
+			for (int j = 0; j < n / 2; j++) {
+				if (i == j) {
+					continue;
+				}
+				if (arr[2 * j] == second && arr[2 * j + 1] == first) {
+					matched[i] = true;
+					break;
+				}
+			}
+		}
+
+		List<String> unmatched = new ArrayList<>();
+		for (int i = 0; i < n / 2; i++) {
+			if (!matched[i]) {
+				unmatched.add(String.valueOf(arr[2 * i]));
+				unmatched.add(String.valueOf(arr[2 * i + 1]));
+			}
+		}
+
+		if (unmatched.isEmpty()) {
+			return "yes";
+		}
+
+		return String.join(",", unmatched);
+	}
+
+
+		public static void main(String[] args) {
+		Scanner s = new Scanner(System.in);
+		System.out.println(ArrayCouples(new int[] {4, 5, 1, 4, 5, 4, 1})); // yes
+		System.out.println(ArrayCouples(new int[] {6, 2, 2, 6, 5, 14, 14, 1})); // 5,14,14,1
+
+
+	}
+	}
+
+
+		//@Test
+	public void print_duplecate_strings_in_ArrayList1() {
 		List<String> al = new ArrayList<>();
 		al.add("hello");
 		al.add("World");
@@ -74,6 +190,20 @@ public class ArrayList_Maintains {
 		for(String i: duplicate)
 		{
 			System.out.println(i+"-->"+Collections.frequency(al, i));
+		}
+	}
+	//@Test not working properly
+	public void print_duplecate_strings_in_ArrayList2() {
+		String str="automationa";
+		String s[]=str.split("");
+		List<String> al = Arrays.asList(s);
+		Set<String> unique= new HashSet<>();
+		for(String a: al)
+		{
+			if(!unique.add(a))
+			{
+				System.out.println(a);
+			}
 		}
 	}
 
@@ -103,6 +233,18 @@ public class ArrayList_Maintains {
 		   System.out.println(extractor.getText());
 	}
 
+	/*
+	To convert decimal 12 to binary:
+	12 ÷ 2 = 6, remainder 0
+	6 ÷ 2 = 3, remainder 0
+	3 ÷ 2 = 1, remainder 1
+	1 ÷ 2 = 0, remainder 1
+
+	Read the remainders from bottom to top:
+	12₁₀ = 1100₂
+	✅ Answer: 1100
+	*/
+
 	//@Test
 	public void convert_decimal_to_binary()
 	{
@@ -114,7 +256,14 @@ public class ArrayList_Maintains {
 			binary.append(remainder);
 			decimal=decimal/2;
 		}
-		System.out.println(binary.toString());
+		System.out.println(binary.reverse().toString());
+	}
+
+	//Test
+	public static void BinaryToDecimal() {
+		String binary = "1100";
+		int decimal = Integer.parseInt(binary, 2);
+		System.out.println("Decimal: " + decimal);
 	}
 
 	//@Test
