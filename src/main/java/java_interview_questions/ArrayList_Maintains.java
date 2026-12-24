@@ -50,6 +50,25 @@ public class ArrayList_Maintains {
 		System.out.println(s);
 	}
 
+	// @Test  //Array: 2 4 3 5 7 8 2
+	//       //Target: 7 print pair of digit and no duplicates in java
+	public void print_pair_of_digit_and_no_duplicates() {
+		//Array: 2 4 3 5 7 8 2
+		//Target: 7
+		int a[]={2, 4, 3, 5, 7, 8, 2};
+		for(int i=1; i<a.length; i++)
+		{
+			for(int j=i+1; j<a.length; j++)
+			{
+				if(a[i]+a[j]==7)
+				{
+					System.out.println(a[i]+", "+a[j]);
+
+				}
+			}
+		}
+	}
+
 	// @Test
 	public void remove_Duplicate_sub_Strings_in_String() {
 		public static String logDumpGetUnique () {
