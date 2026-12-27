@@ -8,6 +8,76 @@ import org.testng.annotations.Test;
 public class ArraysExamples {
 
 	public static int[] a = { 73, 13, 342, 8, 963, 63, 54 };
+
+	//write a programe that returens the names sorted by fequency of occurences in desending order. if two
+	// names have the same frequency sort htem alphabetically
+	//input = ["John", "Steve", "John", "Mary", "Steve", "Steve"]
+	//Count each name, then sort by descending frequency. When frequencies tie, sort alphabetically.
+	//This code sorts names by frequency in descending order, then alphabetically when frequencies are equal.
+	//@Test
+	public void Count_each_name_then_sort_by_descending_frequency_Method_1() {
+		List<String> names = Arrays.asList("John", "Steve", "John", "Mary", "Steve", "Steve");
+		Map<String, Integer> hm = new HashMap<>();
+		// Count frequency of each name
+		for (String s : names) {
+			hm.put(s, hm.getOrDefault(s, 0) + 1);
+		}
+
+		// Get unique names
+		List<String> result = new ArrayList<>(hm.keySet());
+
+		// Sort by frequency descending, then alphabetically
+		result.sort((a, b) -> {int byFrequency = hm.get(b).compareTo(hm.get(a));
+			return byFrequency != 0? byFrequency: a.compareToIgnoreCase(b);});
+		System.out.println(result);
+	}
+
+	//@Test
+	public void Count_each_name_then_sort_by_descending_frequency_Method_2() {
+		List<String> names = Arrays.asList("John", "Steve", "John", "Mary", "Steve", "Steve");
+		Map<String, Integer> hm = new HashMap<>();
+
+		// Count occurrences
+		for (String name : names) {
+			hm.put(name, hm.getOrDefault(name, 0) + 1);
+		}
+
+		List<String> result = new ArrayList<>(hm.keySet());
+
+		// Sort by frequency descending
+		result.sort((a, b) -> {
+			int countA = hm.get(a);
+			int countB = hm.get(b);
+
+			if (countA == countB) {
+				return a.compareToIgnoreCase(b);
+			}
+
+			return Integer.compare(countB, countA);
+		});
+
+		System.out.println(result);
+	}
+	//Note: Steve occurs three times. John and Mary each occur once, so the tie is resolved alphabetically.
+
+	// @Test  //Array: 2 4 3 5 7 8 2
+	//       //Target: 7 print pair of digit and no duplicates in java
+	public void print_pair_of_digit_and_no_duplicates() {
+		//Array: 2 4 3 5 7 8 2
+		//Target: 7
+		int a[]={2, 4, 3, 5, 7, 8, 2};
+		for(int i=1; i<a.length; i++)
+		{
+			for(int j=i+1; j<a.length; j++)
+			{
+				if(a[i]+a[j]==7)
+				{
+					System.out.println(a[i]+", "+a[j]);
+
+				}
+			}
+		}
+	}
 	
 	//@Test
 	public void reverse_the_words_and_charectors() {

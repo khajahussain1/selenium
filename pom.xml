@@ -36,8 +36,10 @@
 				<version>3.8.1</version>
 				<configuration>
 					<testFailureIgnore>true</testFailureIgnore>
+                    <source>11</source>
+                    <target>11</target>
 
-					<!-- <source>1.8</source> <target>1.8</target> <encoding>UTF-8</encoding> -->
+                    <!-- <source>1.8</source> <target>1.8</target> <encoding>UTF-8</encoding> -->
 				</configuration>
 			</plugin>
 

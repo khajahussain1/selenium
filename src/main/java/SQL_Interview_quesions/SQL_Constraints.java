@@ -149,6 +149,18 @@ public class SQL_Constraints {
     Priya belongs to HR.
     The department names are stored in the Departments table, not in Employee_Details.
 
+    Types of SQL Joins
+    There are six commonly used types of joins:
+    Join Type	        Description
+    INNER JOIN	        Returns matching records from both tables
+    LEFT JOIN	        Returns all records from the left table and matching records from the right
+    RIGHT JOIN	        Returns all records from the right table and matching records from the left
+    FULL OUTER JOIN	    Returns all records from both tables
+    CROSS JOIN	        Returns every possible combination of rows
+    SELF JOIN	        Joins a table with itself
+
+
+
     5. Fetch Data from Two Tables Using JOIN
     This is one of the most important concepts in SQL.
 
@@ -187,7 +199,7 @@ public class SQL_Constraints {
     Because both department IDs are 10, SQL combines the matching information.
     Result: 101 | Khaja | IT | Hyderabad
 
-    6. LEFT JOIN
+    6. LEFT JOIN (LEFT OUTER JOIN)
     LEFT JOIN returns:
     All records from the left table.
     Matching records from the right table.
@@ -218,7 +230,7 @@ public class SQL_Constraints {
     department_id	department_name
     40	            Testing
 
-    7. RIGHT JOIN
+    7. RIGHT JOIN (RIGHT OUTER JOIN)
     RIGHT JOIN returns all records from the right table and matching records from the left table.
 
     SELECT e.employee_name, d.department_name FROM Employee_Details e RIGHT JOIN Departments d
@@ -245,6 +257,69 @@ public class SQL_Constraints {
     FULL OUTER JOIN Departments d ON e.department_id = d.department_id;
 
     In our example, it returns the five employees and the Testing department without an employee.
+
+    CROSS JOIN
+    Purpose: Generate all possible combinations between two tables.
+    SELECT E.EMP_NAME, D.DEPT_NAME FROM EMPLOYEES E CROSS JOIN DEPARTMENTS D;
+
+    Output (partial):
+    EMP_NAME	DEPT_NAME
+    Rahul	    IT
+    Rahul	    HR
+    Rahul	    Finance
+    Priya	    IT
+    Priya	    HR
+    Priya	    Finance
+
+    There are:
+    5 employees
+    3 departments
+
+    Therefore:
+    5 × 3 = 15 records
+    When to use: When generating combinations of test data.
+    For example, testing combinations of browsers and operating systems.
+
+    SELF JOIN
+    Purpose: Join a table with itself.
+    Suppose the EMPLOYEES table contains:
+
+    EMP_ID	    EMP_NAME	MANAGER_ID
+    101	        Rahul	    NULL
+    102	        Priya	    101
+    103	        Ahmed	    101
+    104	        John	    102
+
+    To identify employees and their managers:
+    SELECT E.EMP_NAME AS EMPLOYEE, M.EMP_NAME AS MANAGER FROM EMPLOYEES E LEFT JOIN EMPLOYEES M
+    ON E.MANAGER_ID = M.EMP_ID;
+
+    Output:
+    EMPLOYEE	MANAGER
+    Rahul	    NULL
+    Priya	    Rahul
+    Ahmed	    Rahul
+    John	    Priya
+
+    Explanation:
+    Here, the EMPLOYEES table is referenced twice:
+    E represents employees.
+    M represents managers.
+    When to use: Employee-manager relationships, hierarchical data and parent-child relationships.
+
+    Execute JOIN queries
+    -- INNER JOIN
+    SELECT * FROM EMPLOYEES E INNER JOIN DEPARTMENTS D ON E.DEPT_ID = D.DEPT_ID;
+
+    -- LEFT JOIN
+    SELECT * FROM EMPLOYEES E LEFT JOIN DEPARTMENTS D ON E.DEPT_ID = D.DEPT_ID;
+
+    -- RIGHT JOIN
+    SELECT * FROM EMPLOYEES E RIGHT JOIN DEPARTMENTS D ON E.DEPT_ID = D.DEPT_ID;
+
+    -- FULL OUTER JOIN
+    SELECT * FROM EMPLOYEES E FULL OUTER JOIN DEPARTMENTS D ON E.DEPT_ID = D.DEPT_ID;
+
 
     9. What Happens When a Foreign Key Is Violated?
     Suppose we execute:
@@ -395,9 +470,50 @@ public class SQL_Constraints {
     FULL OUTER JOIN	Fetches matched and unmatched records
     GROUP BY	Groups records for aggregation
 
-    My recommendation for your Oracle SQL learning
-    Since you are using Oracle Database with DBeaver and Java Selenium automation, practise these topics in this order:
+    Important SQL JOIN Interview Questions
+    Here are some common interview questions for SQL and automation testing.
 
+    Q1. What is the difference between INNER JOIN and LEFT JOIN?
+    INNER JOIN returns only matching records.
+    LEFT JOIN returns all records from the left table, including unmatched records.
+
+    Q2. What is the difference between LEFT JOIN and RIGHT JOIN?
+    LEFT JOIN preserves all records from the left table.
+    RIGHT JOIN preserves all records from the right table.
+
+    Q3. Can we join three tables?
+    Yes.
+    Example:
+    SELECT E.EMP_NAME, D.DEPT_NAME, L.LOCATION_NAME FROM EMPLOYEES E INNER JOIN DEPARTMENTS D
+    ON E.DEPT_ID = D.DEPT_ID INNER JOIN LOCATIONS L ON D.LOCATION_ID = L.LOCATION_ID;
+    This example assumes DEPARTMENTS contains LOCATION_ID and a LOCATIONS table exists.
+
+    Q4. Which join is commonly used in database testing?
+    INNER JOIN and LEFT JOIN are particularly useful for checking related data and identifying missing
+    relationships.
+
+    Q5. What happens if the joining columns contain NULL?
+    A normal equality condition such as E.DEPT_ID = D.DEPT_ID does not match NULL values, even when both
+    columns contain NULL.
+
+    Quick Summary
+    JOIN	            Matching records	    Unmatched left records	Unmatched right records
+    INNER JOIN	        Yes	                    No	                    No
+    LEFT JOIN	        Yes	                    Yes	                    No
+    RIGHT JOIN	        Yes	                    No	                    Yes
+    FULL OUTER JOIN	    Yes	                    Yes	                    Yes
+    CROSS JOIN	        All                     combinations	        Not applicable	Not applicable
+    SELF JOIN	        Depends on join type	Depends on join type	Depends on join type
+
+    My recommendation for your Oracle SQL learning
+    Since you are using Oracle Database with DBeaver and Java Selenium automation, practise these topics
+    in this order:
+    INNER JOIN: Validate matching employee and department records.
+    LEFT JOIN: Find employees with missing department records.
+    RIGHT JOIN: Find departments without employees.
+    FULL OUTER JOIN: Compare records across two tables.
+    SELF JOIN: Validate employee-manager relationships.
+    CROSS JOIN: Generate test-data combinations.
     CREATE TABLE and INSERT
     PRIMARY KEY and FOREIGN KEY
     SELECT with WHERE
@@ -406,7 +522,8 @@ public class SQL_Constraints {
     Subqueries
     Java JDBC database validation
 
-    The most important concept to remember: A Foreign Key maintains the relationship between tables, while a JOIN retrieves related data from those tables.
+    The most important concept to remember: A Foreign Key maintains the relationship between tables, while
+    a JOIN retrieves related data from those tables.
 
     */
 }

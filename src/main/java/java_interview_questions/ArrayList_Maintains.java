@@ -50,28 +50,224 @@ public class ArrayList_Maintains {
 		System.out.println(s);
 	}
 
-	// @Test  //Array: 2 4 3 5 7 8 2
+	// @Test  //Array: 2 4 3 5 7 8 9
 	//       //Target: 7 print pair of digit and no duplicates in java
-	public void print_pair_of_digit_and_no_duplicates() {
-		//Array: 2 4 3 5 7 8 2
+	public void print_pair_of_digit_and_no_duplicates_Method_1() {
+		//Array: 2 4 3 5 7 8 9
 		//Target: 7
-		int a[]={2, 4, 3, 5, 7, 8, 2};
-		for(int i=1; i<a.length; i++)
+		int a[]={2, 4, 3, 5, 7, 8, 9};
+		int target =7;
+
+		for(int i=0; i<a.length; i++)
 		{
-			for(int j=i+1; j<a.length; j++)
+			for(int j=i; j<a.length; j++)
 			{
-				if(a[i]+a[j]==7)
+				if(a[i]+a[j]==target)
 				{
 					System.out.println(a[i]+", "+a[j]);
-
 				}
 			}
 		}
 	}
 
+	// @Test  //Array: 2 4 3 5 7 8 9
+	//       //Target: 9 print pair of digit and no duplicates in java
+	public void print_pair_of_digit_and_no_duplicates_Method_2() {
+		//Array: 2 4 3 5 7 8 9
+		//Target: 9
+		int a[]={2, 4, 3, 5, 7, 8, 9};
+		int target =9;
+
+		for(int i=0; i<a.length; i++)
+		{
+			for(int j=i+0; j<a.length; j++)
+			{
+				if(a[i]+a[j]==target)
+				{
+					System.out.println(a[i]+", "+a[j]);
+				}
+			}
+		}
+	}
+
+	//Check whether two strings are anagrams
+	//Anagrams contain the same letters the same number of times, in any order. For example, "listen"
+	// and "silent" are anagrams.
+	public void Check_whether_two_strings_are_anagrams_Method_1() {
+		String first = "listen";
+		String second = "silent";
+
+		//replace(" ", "") removes spaces.
+		String a = first.replace(" ", "").toLowerCase();
+		String b = second.replace(" ", "").toLowerCase();
+
+		//toCharArray() converts strings into character arrays.
+		char[] arr1 = a.toCharArray();
+		char[] arr2 = b.toCharArray();
+
+		//Arrays.sort() sorts characters alphabetically.
+		Arrays.sort(arr1);
+		Arrays.sort(arr2);
+
+		//Arrays.equals() checks whether both arrays contain the same characters.
+		if (Arrays.equals(arr1, arr2)) {
+			System.out.println("Anagram");
+		} else {
+			System.out.println("Not Anagram");
+		}
+	}
+
+	public void Check_whether_two_strings_are_anagrams_Method_2() {
+		String first = "listen";
+		String second = "silent";
+
+		//replace(" ", "") removes spaces.
+		String a = first.trim().toLowerCase();
+		String b = second.trim().toLowerCase();
+
+		//toCharArray() converts strings into character arrays.
+		char[] arr1 = a.toCharArray();
+		char[] arr2 = b.toCharArray();
+
+		//Arrays.sort() sorts characters alphabetically.
+		Arrays.sort(arr1);
+		Arrays.sort(arr2);
+
+		//Arrays.equals() checks whether both arrays contain the same characters.
+		if (Arrays.equals(arr1, arr2)) {
+			System.out.println("Anagram");
+		} else {
+			System.out.println("Not Anagram");
+		}
+	}
+
+	/*
+	Sorting makes the letters comparable: "listen" and "silent" both become "eilnst".
+	Method	Behaviour
+	trim()	Removes leading and trailing whitespace
+	replace(" ", "")	Removes all ordinary spaces, including spaces between words
+	replaceAll("\\s+", "")	Removes whitespace such as spaces, tabs and newlines
+
+	Difference Between trim() and replace()
+	String name = "  Hello World  ";
+
+	System.out.println(name.trim());
+	System.out.println(name.replace(" ", ""));
+	Output:
+	Hello World
+	HelloWorld
+
+	Interview Recommendation
+	For your Java Automation QA interviews:
+
+	trim(): Use when you only need to remove whitespace at the beginning and end.
+	replace(" ", ""): Use when you need to remove all ordinary spaces.
+	replaceAll("\\s+", ""): Use when you need to remove whitespace including tabs and newlines.
+
+	Final answer: You can use trim() for "listen" and "silent", but replace() is better for anagram
+	programs that need to ignore spaces between words.
+	*/
+
+
+	public void Compress_consecutive_characters_Method_1() {
+		String str = "aaabbbccccd";
+		//output; a3b3c4d1
+		String a[]=str.split("");
+		List<String> al=new ArrayList<>();
+		for(String s: a)
+		{
+			al.add(s);
+		}
+		Set<String> hs=new HashSet<>(al);
+
+		for(String ss: hs)
+		{
+			System.out.print(ss+Collections.frequency(al, ss));
+		}
+	}
+	public void Compress_consecutive_characters_Method_2() {
+		String input = "aaabbbccccd";
+		StringBuilder result = new StringBuilder();
+		int count = 1;
+
+		for (int i = 1; i < input.length(); i++) {
+			if (input.charAt(i) == input.charAt(i - 1)) {
+				count++;
+			} else {
+				result.append(input.charAt(i - 1)).append(count);
+				count = 1;
+			}
+		}
+
+		result.append(input.charAt(input.length() - 1)).append(count);
+
+		System.out.print(result);
+	}
+
+	public void Compress_consecutive_characters_Method_3() {
+		//String input = "A3B2";
+		//output: AAABB
+		String input = "A3B2";
+		StringBuilder result = new StringBuilder();
+		for (int i = 0; i < input.length(); i += 2) {
+			result.append(String.valueOf(input.charAt(i)).repeat(Character.getNumericValue(input.charAt(i + 1))));
+		}
+		System.out.println(result);
+	}
+
+	public void Compress_consecutive_characters_Method_4() {
+		String input = "A3B2";
+		StringBuilder result = new StringBuilder();
+		int i = 0;
+
+		while (i < input.length()) {
+			char character = input.charAt(i);
+			i++;
+
+			int count = 0;
+			while (i < input.length() && Character.isDigit(input.charAt(i))) {
+				count = count * 10 + (input.charAt(i) - '0');
+				i++;
+			}
+
+			for (int j = 0; j < count; j++) {
+				result.append(character);
+			}
+		}
+		System.out.print(result.toString());
+	}
+
+	//Write a method to find the length of the largest sunstrig without repeating characters in a given string
+	//input = "abcaabcdba";
+
+	//A substring is a continuous part of a string. For each character, keep the most recent position where
+	// it appeared. If it appears again inside the current substring, move the start of the substring past its
+	// earlier position.
+	// @Test
+	public void Longest_substring_without_repeated_characters() {
+		String str = "abcaabcdba";
+		String longest = "";
+		String temp = "";
+		for (int i = 0; i < str.length(); i++) {
+			for (int j = i; j < str.length(); j++) {
+				String s = String.valueOf(str.charAt(j));
+				if (temp.contains(s)) {
+					break;
+				}
+				temp = temp + s;
+			}
+			if (temp.length() > longest.length()) {
+				longest = temp;
+			}
+		}
+		System.out.println("Longest Substring: " + longest);
+		System.out.println("Length: " + longest.length());
+	}
+
+
 	// @Test
 	public void remove_Duplicate_sub_Strings_in_String() {
-		public static String logDumpGetUnique () {
+		public static String logDumpGetUnique() {
 
 			// do not modify this variable or data
 			String logDump =
